@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder Memory Photo 3">
+  <defs>
+    <linearGradient id="bg3" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#090c1e"/>
+      <stop offset="60%" stop-color="#19133a"/>
+      <stop offset="100%" stop-color="#2c1d46"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="38%" r="36%">
+      <stop offset="0%" stop-color="#f8e2a6" stop-opacity="0.38"/>
+      <stop offset="60%" stop-color="#c4b5fd" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#090c1e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg3)"/>
+  <rect width="800" height="600" fill="url(#moonGlow)"/>
+  <path d="M430 140 A66 66 0 1 0 430 258 A52 52 0 1 1 430 140 Z" fill="#f5dba1" opacity="0.9"/>
+  <g fill="#f8e8be" opacity="0.8">
+    <circle cx="150" cy="180" r="2"/>
+    <circle cx="240" cy="115" r="1.5"/>
+    <circle cx="565" cy="135" r="2.2"/>
+    <circle cx="660" cy="210" r="1.6"/>
+    <circle cx="180" cy="425" r="1.4"/>
+    <circle cx="620" cy="435" r="1.9"/>
+  </g>
+  <line x1="250" y1="365" x2="550" y2="365" stroke="#e8c477" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="400" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#f8e8be" letter-spacing="4">PLACEHOLDER 03</text>
+  <text x="400" y="402" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#d8ccf8" letter-spacing="2">YOUR MEMORY GOES HERE</text>
+</svg>

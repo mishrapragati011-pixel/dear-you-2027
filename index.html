@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Dear You — A little universe of wishes. A personalised New Year 2027 friendship gift website.">
+  <meta name="theme-color" content="#050611">
+  <title>Dear You — A Little Universe of Wishes</title>
+
+  <!-- Inline star favicon (prevents 404 requests on Live Server) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a1c'/%3E%3Cpath d='M32 8 L37 26 L55 32 L37 38 L32 56 L27 38 L9 32 L27 26 Z' fill='%23f2d28b'/%3E%3C/svg%3E">
+
+  <!-- Elegant Editorial & Handwritten Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Live Screen-Reader Announcements -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Full-Screen Animated Midnight Galaxy Canvas -->
+  <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Nebula Gradient Layers -->
+  <div class="nebula-layer nebula-layer--one" aria-hidden="true"></div>
+  <div class="nebula-layer nebula-layer--two" aria-hidden="true"></div>
+  <div class="nebula-layer nebula-layer--vignette" aria-hidden="true"></div>
+
+  <!-- Cinematic Loading Screen -->
+  <div id="loader" class="loader" role="status" aria-label="Loading Dear You universe">
+    <div class="loader__content">
+      <div class="loader__orbit" aria-hidden="true">
+        <svg class="loader__star" viewBox="0 0 64 64" width="44" height="44">
+          <path d="M32 4 L37 25 L58 32 L37 39 L32 60 L27 39 L6 32 L27 25 Z" fill="currentColor"/>
+        </svg>
+        <span class="loader__ring loader__ring--outer"></span>
+        <span class="loader__ring loader__ring--inner"></span>
+      </div>
+      <p class="loader__title">Dear You</p>
+      <p class="loader__text">Aligning the stars for 2027&hellip;</p>
+    </div>
+  </div>
+
+  <!-- Transition Veil (soft starlight fade between scenes) -->
+  <div id="transition-veil" class="transition-veil" aria-hidden="true"></div>
+
+  <!-- Minimal Floating Top HUD -->
+  <header class="hud" id="hud">
+    <div class="hud__left">
+      <button
+        type="button"
+        id="btn-back"
+        class="hud__btn hud__btn--back is-hidden"
+        aria-label="Go back to previous step"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+        <span class="hud__btn-label">Back</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-home"
+        class="hud__brand is-hidden"
+        aria-label="Return to welcome screen"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.1 7.3L21.5 12l-7.4 2.7L12 22l-2.1-7.3L2.5 12l7.4-2.7z"/>
+        </svg>
+        <span>Dear You</span>
+      </button>
+    </div>
+
+    <nav class="hud__progress is-hidden" id="progress-nav" aria-label="Experience progress">
+      <ol class="progress-dots" id="progress-dots"></ol>
+    </nav>
+
+    <div class="hud__right">
+      <button
+        type="button"
+        id="btn-music"
+        class="hud__btn hud__btn--music"
+        aria-pressed="false"
+        aria-label="Toggle ambient background music"
+        title="Toggle background music"
+      >
+        <span class="music-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="hud__btn-label" id="music-label">Music Off</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Interactive Universe -->
+  <main id="main-content" class="universe">
+
+    <!-- 1. WELCOME SCREEN -->
+    <section
+      id="view-welcome"
+      class="view view--welcome is-active"
+      data-view="welcome"
+      aria-labelledby="welcome-title"
+    >
+      <div class="welcome__inner">
+        <div class="eyebrow welcome__eyebrow" aria-hidden="true">
+          <span class="eyebrow__line"></span>
+          <span id="welcome-edition">New Year Edition &bull; 2027</span>
+          <span class="eyebrow__line"></span>
+        </div>
+
+        <div class="welcome__emblem" aria-hidden="true">
+          <svg viewBox="0 0 120 42" width="120" height="42" fill="none">
+            <path d="M12 21 H42 M78 21 H108" stroke="url(#goldLine)" stroke-width="1" stroke-linecap="round"/>
+            <path d="M60 4 L64 17 L77 21 L64 25 L60 38 L56 25 L43 21 L56 17 Z" fill="url(#goldStar)"/>
+            <circle cx="26" cy="21" r="1.8" fill="#c4b5fd"/>
+            <circle cx="94" cy="21" r="1.8" fill="#c4b5fd"/>
+            <defs>
+              <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e8c477" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#f8e2a6" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#e8c477" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff4d2"/>
+                <stop offset="60%" stop-color="#e8c477"/>
+                <stop offset="100%" stop-color="#b88b3a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <h1 id="welcome-title" class="welcome__title">Dear You&hellip;</h1>
+        <p id="welcome-subtitle" class="welcome__subtitle">A little universe of wishes</p>
+
+        <div class="welcome__actions">
+          <button type="button" id="btn-enter" class="btn btn--primary btn--glow">
+            <span>Enter My Universe</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <p class="welcome__hint">Turn on sound at the top right for soft starlight ambience.</p>
+      </div>
+    </section>
+
+    <!-- 2. FRIEND SELECTION -->
+    <section
+      id="view-friends"
+      class="view view--friends"
+      data-view="friends"
+      aria-labelledby="friends-title"
+      hidden
+    >
+      <div class="section-shell">
+        <div class="section-header">
+          <p class="section-kicker">Constellation of Friends</p>
+          <h2 id="friends-title" class="section-title">Choose Your Star</h2>
+          <p class="section-desc">
+            Select your name below to open a sealed letter, a personal 2027 wish, and a keepsake sky made just for you.
+          </p>
+        </div>
+
+        <div id="friends-grid" class="friends-grid" role="list">
+          <!-- Populated dynamically from data/friends.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECRET LETTER (3D Envelope + Wax Seal + Typewriter) -->
+    <section
+      id="view-letter"
+      class="view view--letter"
+      data-view="letter"
+      aria-labelledby="letter-heading"
+      hidden
+    >
+      <div class="section-shell section-shell--narrow">
+        <div class="section-header section-header--compact">
+          <p class="section-kicker">Private Dispatch</p>
+          <h2 id="letter-heading" class="section-title">A Letter for <span id="letter-friend-name" class="text-gold">You</span></h2>
+        </div>
+
+        <div class="letter-stage" id="letter-stage">
+          <!-- Interactive 3D Envelope -->
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <button
+              type="button"
+              id="envelope-trigger"
+              class="envelope"
+              aria-label="Open sealed letter envelope"
+            >
+              <span class="envelope__shadow" aria-hidden="true"></span>
+
+              <!-- Back face -->
+              <span class="envelope__back" aria-hidden="true"></span>
+
+              <!-- Inner rising paper peek -->
+              <span class="envelope__paper" aria-hidden="true">
+                <span class="envelope__paper-line envelope__paper-line--short"></span>
+                <span class="envelope__paper-line"></span>
+                <span class="envelope__paper-line"></span>
+                <span class="envelope__paper-line envelope__paper-line--mid"></span>
+              </span>
+
+              <!-- Left, right, and bottom folded flaps -->
+              <span class="envelope__pocket" aria-hidden="true"></span>
+              <span class="envelope__bottom" aria-hidden="true"></span>
+
+              <!-- Top 3D rotating flap -->
+              <span class="envelope__flap" aria-hidden="true">
+                <span class="envelope__flap-inner"></span>
+              </span>
+
+              <!-- Glowing golden wax seal -->
+              <span class="wax-seal" aria-hidden="true">
+                <span class="wax-seal__glow"></span>
+                <span class="wax-seal__ring"></span>
+                <span class="wax-seal__initial" id="seal-initial">★</span>
+              </span>
+            </button>
+
+            <p class="envelope-prompt" id="envelope-prompt">
+              Tap the golden wax seal to break it open
+            </p>
+          </div>
+
+          <!-- Revealed Animated Letter Card -->
+          <article
+            id="letter-card"
+            class="letter-card glass-panel"
+            aria-label="Personal letter"
+            hidden
+          >
+            <div class="letter-card__ornament" aria-hidden="true">
+              <span>&#10022;</span>
+              <span class="letter-card__rule"></span>
+              <span id="letter-year-badge">2026 &rarr; 2027</span>
+              <span class="letter-card__rule"></span>
+              <span>&#10022;</span>
+            </div>
+
+            <p class="letter-card__greeting" id="letter-greeting"></p>
+
+            <div class="letter-card__body" id="letter-body"></div>
+
+            <div class="letter-card__signoff" id="letter-signoff">
+              <p class="letter-card__closing" id="letter-closing"></p>
+              <p class="letter-card__signature" id="letter-signature"></p>
+            </div>
+
+            <div class="letter-card__actions">
+              <button type="button" id="btn-skip-typewriter" class="btn btn--ghost btn--sm">
+                Show full letter
+              </button>
+              <button type="button" id="btn-letter-continue" class="btn btn--primary" hidden>
+                <span>Continue to Your Wish</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WISH COLLECTION (One Wish at a Time) -->
+    <section
+      id="view-wish"
+      class="view view--wish"
+      data-view="wish"
+      aria-labelledby="wish-heading"
+      hidden
+    >
+      <div class="section-shell section-shell--narrow">
+        <div class="wish-card glass-panel" id="wish-card">
+          <div class="wish-halo" aria-hidden="true">
+            <span class="wish-halo__ring wish-halo__ring--one"></span>
+            <span class="wish-halo__ring wish-halo__ring--two"></span>
+            <svg class="wish-halo__star" viewBox="0 0 64 64" width="46" height="46">
+              <path d="M32 3 L38 24 L59 32 L38 40 L32 61 L26 40 L5 32 L26 24 Z" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <p class="section-kicker" id="wish-kicker">New Year 2027</p>
+          <h2 id="wish-heading" class="wish-collection-title">A Little Universe of Wishes &#10024;</h2>
+
+          <!-- Single-Wish Animated Stage -->
+          <div class="wish-stage" id="wish-stage" aria-live="polite">
+            <span class="wish-category" id="wish-category">Happiness</span>
+            <p class="wish-word" id="wish-word" hidden></p>
+            <p class="wish-text" id="wish-text"></p>
+            <p class="wish-blessing" id="wish-blessing" hidden></p>
+          </div>
+
+          <p class="wish-counter" id="wish-counter"></p>
+
+          <div class="wish-actions wish-actions--primary">
+            <button type="button" id="btn-another-wish" class="btn btn--magic">
+              <span id="another-wish-label">Another Wish, Please &#10024;</span>
+            </button>
+            <button type="button" id="btn-sparkle" class="btn btn--ghost btn--sm">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>
+              </svg>
+              <span>Release Sparkles</span>
+            </button>
+          </div>
+
+          <div class="wish-nav-actions">
+            <button type="button" id="btn-wish-back" class="btn btn--ghost btn--sm">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+              <span>Back</span>
+            </button>
+
+            <button type="button" id="btn-wish-continue" class="btn btn--primary">
+              <span>Open Your Three Gifts &#127873;</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. THREE VIRTUAL GIFT BOXES -->
+    <section
+      id="view-gifts"
+      class="view view--gifts"
+      data-view="gifts"
+      aria-labelledby="gifts-title"
+      hidden
+    >
+      <div class="section-shell">
+        <div class="section-header">
+          <p class="section-kicker">Wrapped in Starlight</p>
+          <h2 id="gifts-title" class="section-title">Three Little Gifts for You...</h2>
+          <p class="section-desc">
+            Tap each gift box below to unwrap a little surprise made for your 2027.
+          </p>
+        </div>
+
+        <div id="gifts-grid" class="gifts-grid" role="list">
+          <!-- Populated dynamically from data/friends.js -->
+        </div>
+
+        <div class="gifts-nav-actions">
+          <button type="button" id="btn-gifts-back" class="btn btn--ghost">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+            <span>Back to Wishes</span>
+          </button>
+
+          <button type="button" id="btn-gifts-continue" class="btn btn--primary">
+            <span id="gifts-continue-label">Final Surprise</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MEMORY SECTION (Polaroid Gallery — Gracefully Hidden When Empty) -->
+    <section
+      id="view-memories"
+      class="view view--memories"
+      data-view="memories"
+      aria-labelledby="memories-title"
+      hidden
+    >
+      <div class="section-shell">
+        <div class="section-header">
+          <p class="section-kicker">Saved Moments</p>
+          <h2 id="memories-title" class="section-title">Little Constellations of Us</h2>
+          <p class="section-desc">
+            A few polaroids pinned beneath the midnight sky. Select any photo to view it closer.
+          </p>
+        </div>
+
+        <div id="polaroid-grid" class="polaroid-grid" role="list">
+          <!-- Populated dynamically when memories exist -->
+        </div>
+
+        <div class="memories-actions">
+          <button type="button" id="btn-memories-continue" class="btn btn--primary">
+            <span>Open Final Surprise</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FINAL SURPRISE -->
+    <section
+      id="view-finale"
+      class="view view--finale"
+      data-view="finale"
+      aria-labelledby="finale-headline"
+      hidden
+    >
+      <div class="finale__inner">
+        <div class="finale__star" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="60" height="60">
+            <path d="M40 4 L47 31 L74 40 L47 49 L40 76 L33 49 L6 40 L33 31 Z" fill="url(#finaleGold)"/>
+            <defs>
+              <linearGradient id="finaleGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff8e1"/>
+                <stop offset="55%" stop-color="#f2d28b"/>
+                <stop offset="100%" stop-color="#b88b3a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <p class="finale__line finale__line--1" id="finale-line-1">
+          Some people make ordinary years unforgettable.
+        </p>
+        <p class="finale__line finale__line--2" id="finale-line-2">
+          Thank you for being part of my 2026.
+        </p>
+        <h2 class="finale__headline" id="finale-headline">
+          Happy New Year 2027!
+        </h2>
+
+        <p class="finale__dedication" id="finale-dedication"></p>
+
+        <div class="finale__actions">
+          <button type="button" id="btn-wish-shower" class="btn btn--ghost">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>
+              <path d="M5 19l3-3"/>
+              <path d="M16 5l3-3"/>
+            </svg>
+            <span>More Shooting Stars</span>
+          </button>
+
+          <button type="button" id="btn-replay" class="btn btn--primary btn--glow">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            <span>Replay Experience</span>
+          </button>
+
+          <button type="button" id="btn-change-friend" class="btn btn--text">
+            Choose another friend
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Accessible Polaroid Lightbox Modal -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+    hidden
+  >
+    <div class="lightbox__backdrop" data-close-lightbox="true"></div>
+    <div class="lightbox__dialog">
+      <button
+        type="button"
+        id="lightbox-close"
+        class="lightbox__close"
+        aria-label="Close photo preview"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        id="lightbox-prev"
+        class="lightbox__nav lightbox__nav--prev"
+        aria-label="Previous photo"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+
+      <figure class="lightbox__polaroid">
+        <div class="lightbox__image-wrap">
+          <img id="lightbox-img" src="" alt="">
+        </div>
+        <figcaption class="lightbox__meta">
+          <span id="lightbox-caption" class="lightbox__caption"></span>
+          <span id="lightbox-date" class="lightbox__date"></span>
+        </figcaption>
+      </figure>
+
+      <button
+        type="button"
+        id="lightbox-next"
+        class="lightbox__nav lightbox__nav--next"
+        aria-label="Next photo"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Accessible Virtual Gift Reveal Modal -->
+  <div
+    id="gift-modal"
+    class="gift-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="gift-modal-title"
+    hidden
+  >
+    <div class="gift-modal__backdrop" data-close-gift="true"></div>
+    <div class="gift-modal__panel glass-panel" id="gift-modal-panel">
+      <button
+        type="button"
+        id="gift-modal-close"
+        class="gift-modal__close"
+        aria-label="Close gift message"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+
+      <div class="gift-modal__ornament" aria-hidden="true">
+        <span class="letter-card__rule"></span>
+        <span>&#10022;</span>
+        <span class="letter-card__rule"></span>
+      </div>
+
+      <p class="gift-modal__tag" id="gift-modal-tag">Gift</p>
+      <h3 class="gift-modal__title" id="gift-modal-title">Gift Title</h3>
+      <p class="gift-modal__message" id="gift-modal-message"></p>
+      <ul class="gift-modal__perks" id="gift-modal-perks" hidden></ul>
+
+      <div class="gift-modal__actions">
+        <button type="button" id="gift-modal-back" class="btn btn--primary btn--sm">
+          <span>Back to Gifts</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional custom audio element (only populated if UNIVERSE_CONFIG.customAudioSrc is set) -->
+  <audio id="custom-audio" loop preload="none"></audio>
+
+  <script src="data/friends.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
